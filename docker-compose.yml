@@ -1,0 +1,48 @@
+services:
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: forum_user
+      POSTGRES_PASSWORD: secure_password
+      POSTGRES_DB: forum_db
+    ports:
+      - '5432:5432'
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:latest
+    restart: always
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.bun
+    restart: always
+    depends_on:
+      - db
+      - redis
+    ports:
+      - '5001:5000'
+    environment:
+      NODE_ENV: development
+      PORT: 5000
+      DATABASE_URL: postgresql://forum_user:secure_password@db:5432/forum_db
+      REDIS_URL: redis://redis:6379
+      PINATA_API_KEY: ${PINATA_API_KEY}
+      PINATA_API_SECRET: ${PINATA_API_SECRET}
+      PRIVATE_KEY: ${PRIVATE_KEY}
+      CONTRACT_ADDRESS: ${CONTRACT_ADDRESS}
+      NETWORK_ID: ${NETWORK_ID}
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+volumes:
+  db_data:
+  redis_data:

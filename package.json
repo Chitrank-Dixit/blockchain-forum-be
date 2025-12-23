@@ -1,0 +1,40 @@
+{
+  "name": "blockchain-forum-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npx nodemon --watch src --exec npx ts-node --project tsconfig.json src/index.ts",
+    "build": "bun build src/index.ts --outdir dist",
+    "start": "bun dist/index.js",
+    "db:migrate": "drizzle-kit push:pg",
+    "db:seed": "bun run src/db/seed.ts",
+    "db:check": "psql $DATABASE_URL -c 'SELECT * FROM pg_tables WHERE schemaname=''public'''",
+    "test": "bun test",
+    "lint": "biome lint src",
+    "dk:generate": "npx ts-node --project tsconfig.json -r tsconfig-paths/register ./node_modules/drizzle-kit/bin.cjs generate:pg"
+  },
+  "dependencies": {
+    "@nomiclabs/hardhat-ethers": "^2.2.3",
+    "@nomiclabs/hardhat-waffle": "^2.0.6",
+    "@openzeppelin/contracts": "^5.4.0",
+    "axios": "^1.6.0",
+    "bull": "^4.11.0",
+    "chai": "^6.2.1",
+    "dotenv": "^16.3.0",
+    "drizzle-kit": "^0.31.8",
+    "drizzle-orm": "^0.45.1",
+    "ethereum-waffle": "^4.0.10",
+    "ethers": "^6.16.0",
+    "hardhat": "^3.1.0",
+    "hono": "^4.0.0",
+    "pg": "^8.11.0",
+    "postgres": "^3.4.7",
+    "redis": "^4.6.0",
+    "tsconfig-paths": "^4.2.0",
+    "winston": "^3.11.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.4.0"
+  }
+}
